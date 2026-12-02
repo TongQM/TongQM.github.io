@@ -1,5 +1,5 @@
 # =============================================================================
-# Minimal Mistakes — site configuration for https://tongqm.github.io
+# Minimal Mistakes — site configuration for https://yidimiao.github.io
 # Edit the values marked with TODO to make this site yours.
 # =============================================================================
 
@@ -14,9 +14,9 @@ title_separator        : "·"
 subtitle               : "PhD candidate, Carnegie Mellon University"
 name                   : "Yidi Miao"
 description            : "Yidi Miao, PhD candidate at CMU Heinz. Smart decision making under uncertainty with AI: AI for decision making and optimization, and optimization for AI."
-url                    : "https://tongqm.github.io"        # leave as-is for the free GitHub URL
+url                    : "https://yidimiao.github.io"        # leave as-is for the free GitHub URL
 baseurl                : ""                                # empty for username.github.io repos
-repository             : "TongQM/TongQM.github.io"
+repository             : "yidimiao/yidimiao.github.io"
 teaser                 : # path to a default 600x400 teaser image, optional
 logo                   : # path to logo for masthead, optional
 masthead_title         : # set to override `title` in masthead
