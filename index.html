@@ -162,7 +162,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div>
       <h1>Yidi Miao</h1>
       <p class="lede">I study how to make good decisions when the future is uncertain. I build AI that helps make those decisions, and I use optimization to make AI itself work better.</p>
-      <p class="who">PhD candidate in Information Systems and Management at Carnegie Mellon University's Heinz College, advised by <a href="https://www.andrew.cmu.edu/user/yunz2/">Peter Zhang</a>. Expected to graduate at the end of 2027.</p>
+      <p class="who">PhD candidate in Information Systems at Carnegie Mellon University's Heinz College, advised by <a href="https://www.andrew.cmu.edu/user/yunz2/">Peter Zhang</a>. Expected to graduate at the end of 2027.</p>
       <ul class="links">
         <li><a href="mailto:ydmiao@cmu.edu">ydmiao@cmu.edu</a></li>
         <li><a href="https://scholar.google.com/citations?user=iSQtG3QAAAAJ">Google Scholar</a></li>
@@ -226,7 +226,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <button type="button" data-filter="a" class="a" aria-pressed="false"><span class="dot" aria-hidden="true"></span>AI for decisions</button>
       <button type="button" data-filter="o" class="o" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Optimization for AI</button>
     </div>
-    <p class="count" id="count" aria-live="polite">Showing all 11</p>
+    <p class="count" id="count" aria-live="polite">Showing all 13</p>
 
     <ol class="pubs" reversed>
       <li class="pub" data-theme="o">
@@ -234,8 +234,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <div>
           <h3><a href="https://arxiv.org/abs/2611.03590">A Scaling Theory of Multi-Epoch Pretraining: Late-Time Overfitting and Ensembling</a></h3>
           <p class="authors">Zhen Yang*, <b>Yidi Miao</b>*, Blake Bordelon</p>
-          <p class="venue"><span class="tag">Optimization for AI</span><span>Preprint, arXiv:2611.03590. *Equal contribution.</span></p>
-          <details><summary>Summary</summary><p>Language model training is starting to run out of new data, so the same data gets reused for several passes (epochs). We build a theory of how the number of passes and the number of models averaged together (ensembling) jointly shape how well a model generalizes when the data is fixed. This helps decide how to spend a training budget.</p></details>
+          <p class="venue"><span class="tag">Optimization for AI</span><span>Preprint, arXiv:2611.03590. *Equal contribution. An earlier version, <i>Scaling Theory for SlowRunning: Model Size, Ensembling, and Training Horizon in the Multi-Epoch Regime</i>, appeared at the ICML 2026 HiLD Workshop.</span></p>
+          <details><summary>Summary</summary><p>Language model training is starting to run out of new data, so the same data gets reused for several passes (epochs). How should a fixed compute budget be split between training longer, training a larger model, and averaging several models (ensembling)? We explain multi-epoch overfitting with dynamical mean-field theory and test on 10M to 100M FineWeb tokens. Ensembles reach 0.03 to 0.15 nats per token lower validation loss than the best single models we tested, at no extra training compute.</p></details>
           <p class="plinks"><a href="https://arxiv.org/abs/2611.03590">arXiv</a><a href="https://arxiv.org/pdf/2611.03590">PDF</a></p>
         </div>
       </li>
@@ -246,7 +246,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <h3><a href="https://arxiv.org/abs/2609.26550">JEV-as-a-Judge: Accept When Confident, Escalate When Unsure</a></h3>
           <p class="authors">Yubo Li, <b>Yidi Miao</b>, Ramayya Krishnan, Rema Padman</p>
           <p class="venue"><span class="tag">Optimization for AI</span><span>Preprint, arXiv:2609.26550</span></p>
-          <details><summary>Summary</summary><p>Using an LLM to grade other models works well but is slow and costly. JEV is a judge that returns only a verdict and its probabilities. When it is confident, its verdict is accepted; when it is unsure, the case goes to a slower reasoning judge. We compare it with sixteen other judges, with blinded human adjudication and a pre-specified live test, and count fees and delay.</p></details>
+          <details><summary>Summary</summary><p>Using an LLM to grade other models works well but is slow and costly. JEV is a judge that returns only a verdict and its probabilities. When it is confident, its verdict is accepted; when it is unsure, the case goes to a slower reasoning judge. We compare it with sixteen other judges, with blinded human adjudication. On 1,610 response comparisons, routing this way reached 93.4% accuracy against GPT-6's 92.5%, at 59% lower estimated API cost. In live tests on two new datasets it matched GPT-6's accuracy at about 25% lower cost.</p></details>
           <p class="plinks"><a href="https://arxiv.org/abs/2609.26550">arXiv</a><a href="https://arxiv.org/pdf/2609.26550">PDF</a></p>
         </div>
       </li>
@@ -268,7 +268,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <h3><a href="https://arxiv.org/abs/2605.24785">PANDO: Efficient Multimodal AI Agents via Online Skill Distillation</a></h3>
           <p class="authors">Yubo Li, <b>Yidi Miao</b>, Yuntian Shen, Yuxin Liu</p>
           <p class="venue"><span class="tag">Optimization for AI</span><span>Preprint, arXiv:2605.24785</span></p>
-          <details><summary>Summary</summary><p>Web agents usually get more accurate by spending more computation. PANDO lets an agent get cheaper as it gains experience: it keeps a library of learned skills, drops skills it is no longer confident in, routes tasks, compresses images, and reuses cached prompts. Tested on VisualWebArena.</p></details>
+          <details><summary>Summary</summary><p>Web agents usually get more accurate by spending more computation. PANDO lets an agent get cheaper as it gains experience: it keeps a library of learned skills, drops skills it is no longer confident in, routes tasks, compresses images, and reuses cached prompts. It succeeds on 58.3% of all 910 VisualWebArena tasks, 4.3 points above the SGV baseline, while using 58% fewer tokens.</p></details>
           <p class="plinks"><a href="https://arxiv.org/abs/2605.24785">arXiv</a><a href="https://arxiv.org/pdf/2605.24785">PDF</a></p>
         </div>
       </li>
@@ -285,11 +285,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       </li>
 
       <li class="pub" data-theme="u">
+        <div class="yr">2026</div>
+        <div>
+          <h3>Distributionally Robust Spatial Partitioning and Resource Allocation under Demand Uncertainty</h3>
+          <p class="authors"><b>Yidi Miao</b>, Eojin Han, Peter Zhang</p>
+          <p class="venue"><span class="tag">Decisions under uncertainty</span><span><i>INFORMS Transportation Science and Logistics (TSL) Conference</i>, 2026</span></p>
+          <details><summary>Summary</summary><p>How should a last-mile service split its area into regions and schedule dispatches when demand is uncertain? We plan against the worst demand pattern close to the data (Wasserstein distributionally robust optimization). Rewriting that worst-case problem as a finite semidefinite program cuts solve time from about 20 seconds to under 1 second. In Pittsburgh simulations, the designs cut riders' time by 43% and vehicle travel by 28% compared with fixed-route service, and we compare cost and time trade-offs on grid, irregular, and freeway-split road networks.</p></details>
+        </div>
+      </li>
+
+      <li class="pub" data-theme="u">
         <div class="yr">2025</div>
         <div>
           <h3><a href="https://ssrn.com/abstract=5853675">Geofenced Demand-Responsive Transit: Autonomous Vehicle Fleet Sizing and District Design Under Spatial Demand Uncertainty</a></h3>
           <p class="authors"><b>Yidi Miao</b>, Eojin Han, Peter Zhang</p>
-          <p class="venue"><span class="tag">Decisions under uncertainty</span><span>Under review at <i>Transportation Research Part B</i></span></p>
+          <p class="venue"><span class="tag">Decisions under uncertainty</span><span>Under review at <i>Transportation Research Part B: Methodological</i></span></p>
           <details><summary>Summary</summary><p>How should a city split its service area into districts and decide how many autonomous vehicles each district needs, when it does not know exactly where riders will appear? We plan for the worst case among demand patterns close to the observed data (Wasserstein distributionally robust optimization) and test the design on a Pittsburgh case study.</p></details>
           <p class="plinks"><a href="https://ssrn.com/abstract=5853675">SSRN</a><a href="/assets/files/ssrn-5853675.pdf">PDF</a></p>
         </div>
@@ -300,8 +310,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <div>
           <h3><a href="https://aclanthology.org/2025.findings-acl.347/">Firm or Fickle? Evaluating Large Language Models Consistency in Sequential Interactions</a></h3>
           <p class="authors">Yubo Li, <b>Yidi Miao</b>, Xueying Ding, Ramayya Krishnan, Rema Padman</p>
-          <p class="venue"><span class="tag">Optimization for AI</span><span><i>Findings of ACL 2025</i></span></p>
-          <details><summary>Summary</summary><p>Do LLMs keep their answers when users push back over several turns? We introduce a consistency score that weights early changes more heavily, and a confidence-aware way of generating responses that keeps answers more stable across turns.</p></details>
+          <p class="venue"><span class="tag">Optimization for AI</span><span><i>Findings of ACL 2025</i>. Also at the NeurIPS 2025 Workshop on Multi-Turn Interactions in LLMs.</span></p>
+          <details><summary>Summary</summary><p>Do LLMs keep correct answers when users push back over several turns? We test six LLMs across 44 subjects and eight kinds of follow-up, such as misleading suggestions and social pressure. We introduce a consistency score that weights where in the conversation answers change, and a confidence-aware way of generating responses that raised GPT-4o's mean accuracy from 71.3% to 74.8% across eight follow-up rounds.</p></details>
           <p class="plinks"><a href="https://aclanthology.org/2025.findings-acl.347/">Paper</a><a href="https://github.com/yubol-bobo/MT-Consistency">Code</a><a href="/assets/files/2025.findings-acl.347.pdf">PDF</a></p>
         </div>
       </li>
@@ -318,11 +328,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       </li>
 
       <li class="pub" data-theme="o">
-        <div class="yr">2025</div>
+        <div class="yr">2026</div>
         <div>
           <h3><a href="https://arxiv.org/abs/2504.04717">Beyond Single-Turn: A Survey on Multi-Turn Interactions with Large Language Models</a></h3>
           <p class="authors">Yubo Li, Xiaobin Shen†, <b>Yidi Miao</b>†, Xueying Ding‡, Xinyu Yao‡, Ramayya Krishnan, Rema Padman</p>
-          <p class="venue"><span class="tag">Optimization for AI</span><span>Working paper. † and ‡ mark equal contribution.</span></p>
+          <p class="venue"><span class="tag">Optimization for AI</span><span><i>Transactions on Machine Learning Research</i> (TMLR), 2026. † and ‡ mark equal contribution.</span></p>
           <details><summary>Summary</summary><p>A survey of how LLMs handle conversations that span many turns: the tasks, the benchmarks, and open problems in keeping context, reasoning, fairness, and safety.</p></details>
           <p class="plinks"><a href="https://arxiv.org/abs/2504.04717">arXiv</a><a href="/assets/files/2504.04717v6.pdf">PDF</a></p>
         </div>
@@ -332,7 +342,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <div class="yr">2024</div>
         <div>
           <h3>The PennSTART Safety Standards Project: Current Safety Standards and Test Track Designs for Connected and Autonomous Vehicles</h3>
-          <p class="venue"><span>Technical report, USDOT National Transportation Library</span></p>
+          <p class="authors">With E. Jiang and others</p>
+          <p class="venue"><span>Safety21 Technical Report No. 467</span></p>
+        </div>
+      </li>
+
+      <li class="pub" data-theme="u">
+        <div class="yr">2023</div>
+        <div>
+          <h3>Controlled Deployment of Analytical Solutions for Essential Transportation Services in Low-Income Neighborhoods</h3>
+          <p class="authors">With Peter Zhang, H. Hao, and A. J. Saez</p>
+          <p class="venue"><span class="tag">Decisions under uncertainty</span><span>Mobility21 Technical Report</span></p>
         </div>
       </li>
 
@@ -340,7 +360,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <div class="yr">2022</div>
         <div>
           <h3>Demand Learning and Supply Optimization for Last-Mile Transportation in Disadvantaged Neighborhoods</h3>
-          <p class="venue"><span class="tag">Decisions under uncertainty</span><span>Technical report, USDOT National Transportation Library</span></p>
+          <p class="authors">With Peter Zhang and others</p>
+          <p class="venue"><span class="tag">Decisions under uncertainty</span><span>Mobility21 Technical Report</span></p>
         </div>
       </li>
     </ol>
@@ -354,30 +375,33 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <p class="intro">Most recent first.</p>
       <ol class="tl">
         <li>
-          <span class="when">Summer 2026</span>
-          <h3>Apple, central operations research team</h3>
+          <span class="when">May to Aug 2026, Sunnyvale</span>
+          <h3>Apple, Applied Scientist intern</h3>
+          <p>Worldwide Business Process Reengineering, Advanced Analytics</p>
           <ul>
-            <li>Built and deployed a self-improving LLM agent that formulates and solves optimization models.</li>
-            <li>Built a manufacturing-planning app that reduced backlog by over 25% against the existing heuristic, on real data at operational problem sizes.</li>
+            <li>Built and deployed a self-improving optimization modeling agent with the Claude Agent SDK. Subagents handle requirements, formulation, coding, solving, and explaining the solution, and the agent refines its reusable skills and knowledge base over time.</li>
+            <li>Benchmarked optimization modeling agents for correctness, consistency across runs, and knowledge retrieval, using LLM judges to rate how faithful and actionable their explanations are.</li>
+            <li>Delivered a manufacturing-planning app for vendors that replaced a multi-day spreadsheet workflow. It solves in under a second and cut backlog by over 25% against the existing heuristic on real data.</li>
           </ul>
         </li>
         <li>
           <span class="when">2023 to present</span>
-          <h3>PhD, Information Systems and Management, Carnegie Mellon University</h3>
+          <h3>PhD, Information Systems, Carnegie Mellon University</h3>
           <p>Advised by Peter Zhang. Expected end of 2027.</p>
         </li>
         <li>
-          <span class="when">Summer 2023</span>
-          <h3>Cardinal Operations, optimization intern, Beijing</h3>
+          <span class="when">May to Aug 2023, Beijing</span>
+          <h3>Cardinal Operations, Modeling and Optimization Algorithm Engineer</h3>
+          <p>Developer of the COPT solver</p>
           <ul>
-            <li>Cardinal develops the COPT solver. Reformulated vehicle duty scheduling as a mixed-integer coloring problem, cutting solve time by 43%.</li>
-            <li>Rewrote subway scheduling with time windows in Gurobi and COPT with 94% fewer decision variables.</li>
+            <li>Reformulated vehicle duty scheduling as a mixed-integer linear program, cutting optimization time by 43% and enabling real-time fleet allocation.</li>
+            <li>Cut the decision variables in a subway scheduling model with time windows by 94% through feasibility-based pruning, in Gurobi and COPT.</li>
           </ul>
         </li>
         <li>
           <span class="when">2021 to 2023</span>
-          <h3>MS, Applied Mathematics and Operations Research, University of Michigan</h3>
-          <p>Double degree.</p>
+          <h3>MS in Applied Mathematics and MS in Operations Research, University of Michigan</h3>
+          <p>Dual degrees.</p>
         </li>
         <li>
           <span class="when">2017 to 2021</span>
@@ -390,14 +414,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <ul>
         <li>95-760 Decision Making Under Uncertainty, CMU, with Peter Zhang and David Choi</li>
         <li>94-867 Decision Analytics for Business and Policy, CMU, with Peter Zhang</li>
-        <li>95-865 Unstructured Data Analysis, CMU, with George Chen</li>
+        <li>95-865 Unstructured Data Analytics, CMU, with George Chen</li>
+        <li>Decision Modeling, CMU</li>
+        <li>From Data to Actions, CMU</li>
         <li>IOE 510 Linear Programming I, University of Michigan, with Jon Lee</li>
       </ul>
       <h3>Tools</h3>
-      <p>Python, PyTorch, Hugging Face, scikit-learn, Spark, Gurobi, COPT, CPLEX, CVX, GAMS, SQL, R, Matlab, C/C++, AWS (EC2, S3, SageMaker), LaTeX.</p>
+      <p>Python, SQL, C/C++, Java, R, Matlab. PyTorch, Hugging Face, Claude Agent SDK, LangChain, LangFlow, Promptfoo. Gurobi, COPT, CPLEX, CVX, GAMS. pandas, scikit-learn, Spark, Tableau. AWS (EC2, S3, SageMaker).</p>
       <h3>Talks</h3>
       <ul>
-        <li>Distributionally robust transit service region design, TSL 2026</li>
+        <li>Distributionally robust spatial partitioning and resource allocation under demand uncertainty, INFORMS TSL Conference 2026</li>
       </ul>
     </div>
   </div>
@@ -409,8 +435,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <ul class="news">
       <li><span class="when">Nov 2026</span><span>Posted <a href="https://arxiv.org/abs/2611.03590">a scaling theory of multi-epoch pretraining</a> with Zhen Yang and Blake Bordelon.</span></li>
       <li><span class="when">Sep 2026</span><span>Posted <a href="https://arxiv.org/abs/2609.26550">JEV-as-a-Judge</a> and released <a href="/or-agents-survey/">a scoping review of LLM agents for optimization modeling</a>.</span></li>
-      <li><span class="when">Summer 2026</span><span>Interned on Apple's central operations research team, building an LLM agent for optimization modeling.</span></li>
-      <li><span class="when">2026</span><span>Presented our distributionally robust transit design work at TSL 2026.</span></li>
+      <li><span class="when">Summer 2026</span><span>Interned at Apple as an applied scientist, building an optimization modeling agent and a manufacturing-planning app.</span></li>
+      <li><span class="when">2026</span><span>Presented our distributionally robust transit design work at the INFORMS TSL Conference, and an early version of the multi-epoch scaling work at the ICML HiLD Workshop.</span></li>
+      <li><span class="when">2026</span><span><i>Beyond Single-Turn</i>, our survey of multi-turn LLM interactions, published in TMLR.</span></li>
       <li><span class="when">May 2026</span><span>Posted PANDO and CONF-KV, two papers on making LLM agents and inference cheaper.</span></li>
       <li><span class="when">2025</span><span><i>Firm or Fickle?</i> accepted to Findings of ACL 2025.</span></li>
       <li><span class="when">Aug 2023</span><span>Started my PhD at Carnegie Mellon University.</span></li>
