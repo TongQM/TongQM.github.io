@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yidi Miao</title>
+<meta name="description" content="Yidi Miao, PhD candidate at Carnegie Mellon University. Decision making under uncertainty with AI: AI for decision making and optimization, and optimization for AI.">
+<meta property="og:title" content="Yidi Miao">
+<meta property="og:description" content="Decision making under uncertainty with AI. PhD candidate, Carnegie Mellon University.">
+<meta property="og:url" content="https://tongqm.github.io/">
+<link rel="canonical" href="https://tongqm.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F7F6; --white:#FFFFFF; --ink:#17232B; --muted:#56636C; --rule:#D3DAD8;
+  --u:#2B5C9E; --a:#1F7A68; --o:#8A4F7D;
+  --serif:"Newsreader", Georgia, serif;
+  --ui:"Atkinson Hyperlegible", system-ui, sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.6;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+a{color:var(--u);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--u);outline-offset:3px;border-radius:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:10;background:rgba(245,247,246,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.top .home{font-family:var(--serif);font-weight:600;font-size:20px;color:var(--ink);text-decoration:none}
+.top nav{display:flex;gap:22px;font-family:var(--ui);font-size:15px;overflow-x:auto}
+.top nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+.top nav a:hover{color:var(--ink)}
+
+/* Hero */
+.hero{padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+h1{font-weight:500;font-size:clamp(52px,7.4vw,92px);line-height:.98;letter-spacing:-.025em;margin:0 0 28px}
+.lede{font-size:24px;line-height:1.45;margin:0 0 22px;max-width:30ch}
+.who{color:var(--muted);margin:0 0 24px;max-width:46ch;font-size:18px}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px;font-family:var(--ui);font-size:16px;margin:0 0 22px;padding:0;list-style:none}
+.open{font-family:var(--ui);font-size:15px;color:var(--a);margin:0}
+
+.demo{margin:0;background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:14px}
+.demo canvas{display:block;width:100%;height:auto;border-radius:6px;background:#FBFCFC;touch-action:manipulation}
+.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font-family:var(--ui);font-size:13.5px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px;background:var(--paper)}
+.seg button{font:inherit;border:0;background:transparent;color:var(--muted);padding:6px 10px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.btn{font:inherit;border:1px solid var(--ink);background:var(--white);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--white)}
+.readout{display:flex;gap:24px;margin-top:12px;font-family:var(--ui);font-size:14px;color:var(--muted)}
+.readout b{display:block;font-size:22px;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.demo figcaption{font-size:16px;line-height:1.5;color:var(--muted);margin-top:12px}
+
+/* Sections */
+section{padding:72px 0;border-top:1px solid var(--rule)}
+h2{font-weight:500;font-size:40px;letter-spacing:-.015em;line-height:1.1;margin:0 0 14px}
+.intro{color:var(--muted);max-width:62ch;margin:0 0 36px}
+h3{font-weight:600;font-size:22px;line-height:1.3;margin:0 0 8px}
+
+/* Research map: two directions resting on one core */
+.map{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dir{background:var(--white);border:1px solid var(--rule);border-top:4px solid var(--c);border-radius:4px 4px 0 0;padding:24px 26px}
+.core{grid-column:1 / -1;background:color-mix(in srgb,var(--u) 9%,var(--white));border:1px solid color-mix(in srgb,var(--u) 30%,var(--white));border-radius:0 0 4px 4px;padding:24px 26px;position:relative}
+.core::before{content:"";position:absolute;left:25%;right:25%;top:-21px;height:20px;border-left:2px solid var(--rule);border-right:2px solid var(--rule)}
+.dir p,.core p{margin:0 0 14px;max-width:62ch}
+.dir h3,.core h3{color:var(--c)}
+.core{--c:var(--u)}
+.show{font-family:var(--ui);font-size:15px;background:none;border:0;padding:0;color:var(--c);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* Publications */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font-family:var(--ui);font-size:15px}
+.filters button{font:inherit;cursor:pointer;border:1px solid var(--rule);background:var(--white);color:var(--ink);padding:7px 14px;border-radius:999px;display:inline-flex;align-items:center;gap:8px}
+.filters button .dot{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.filters button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--white)}
+.count{font-family:var(--ui);font-size:14px;color:var(--muted);margin:0 0 18px}
+.pubs{list-style:none;margin:0;padding:0}
+.pub{display:grid;grid-template-columns:72px minmax(0,820px);gap:20px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.pub[hidden]{display:none}
+.pub .yr{font-family:var(--ui);font-size:15px;color:var(--muted);padding-top:4px;font-variant-numeric:tabular-nums}
+.pub h3{font-size:21px}
+.pub h3 a{color:var(--ink);text-decoration:none}
+.pub h3 a:hover{text-decoration:underline}
+.authors{margin:0 0 4px;font-size:17px}
+.authors b{font-weight:600}
+.venue{margin:0 0 6px;font-size:17px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.venue i{color:var(--ink)}
+.tag{font-family:var(--ui);font-size:13px;color:var(--c);display:inline-flex;align-items:center;gap:6px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.plinks{font-family:var(--ui);font-size:15px;display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0 0}
+details{margin:6px 0 0}
+summary{font-family:var(--ui);font-size:15px;color:var(--muted);cursor:pointer;width:max-content}
+summary:hover{color:var(--ink)}
+details p{margin:8px 0 0;font-size:17px;max-width:68ch}
+.note{font-family:var(--ui);font-size:14px;color:var(--muted);margin-top:16px}
+[data-theme="u"],.u{--c:var(--u)} [data-theme="a"],.a{--c:var(--a)} [data-theme="o"],.o{--c:var(--o)}
+
+/* Experience */
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:56px}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
+.tl>li{position:relative;padding:0 0 26px 24px}
+.tl>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.tl .when{font-family:var(--ui);font-size:14px;color:var(--muted);display:block}
+.tl h3{font-size:20px;margin:2px 0 4px}
+.tl p{margin:0;font-size:17px}
+.tl ul{margin:6px 0 0;padding-left:18px;font-size:17px}
+.side h3{font-size:20px;margin:0 0 8px}
+.side ul{margin:0 0 28px;padding-left:18px;font-size:17px}
+.side p{font-size:17px;margin:0 0 28px}
+
+/* News */
+.news{list-style:none;margin:0;padding:0;max-width:820px}
+.news li{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:18px}
+.news .when{font-family:var(--ui);font-size:15px;color:var(--muted);padding-top:3px}
+
+footer{border-top:1px solid var(--rule);padding:36px 0 48px;font-family:var(--ui);font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media (max-width:900px){
+  .hero{padding:40px 0 56px}
+  .hero .wrap,.two{grid-template-columns:1fr;gap:36px}
+  .map{grid-template-columns:1fr}
+  .core::before{display:none}
+  .dir{border-radius:4px}
+}
+@media (max-width:560px){
+  body{font-size:18px}
+  .wrap{padding:0 18px}
+  .top nav{gap:16px;font-size:14px}
+  .top .home{display:none}
+  .lede{font-size:21px}
+  h2{font-size:32px}
+  .pub{grid-template-columns:1fr;gap:4px}
+  .news li{grid-template-columns:1fr;gap:2px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="#top">Yidi Miao</a>
+    <nav aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#news">News</a>
+      <a href="/or-agents-survey/">OR agents review</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Yidi Miao</h1>
+      <p class="lede">I study how to make good decisions when the future is uncertain. I build AI that helps make those decisions, and I use optimization to make AI itself work better.</p>
+      <p class="who">PhD candidate in Information Systems and Management at Carnegie Mellon University's Heinz College, advised by <a href="https://www.andrew.cmu.edu/user/yunz2/">Peter Zhang</a>. Expected to graduate at the end of 2027.</p>
+      <ul class="links">
+        <li><a href="mailto:ydmiao@cmu.edu">ydmiao@cmu.edu</a></li>
+        <li><a href="https://scholar.google.com/citations?user=iSQtG3QAAAAJ">Google Scholar</a></li>
+        <li><a href="https://github.com/TongQM">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/yidi-miao">LinkedIn</a></li>
+      </ul>
+      <p class="open">Open to research internships for summer 2027.</p>
+    </div>
+
+    <figure class="demo" aria-labelledby="demo-cap">
+      <canvas id="map" width="560" height="400" role="img" aria-label="A map of demand points split into six colored service districts. The districts change when a new demand sample is drawn, unless the robust plan is selected."></canvas>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Planning approach">
+          <button type="button" data-mode="fit" aria-pressed="true">Redraw each time</button>
+          <button type="button" data-mode="robust" aria-pressed="false">One robust plan</button>
+        </div>
+        <button type="button" class="btn" id="resample">Draw new demand</button>
+      </div>
+      <div class="readout" aria-live="polite">
+        <div><b id="moved">0%</b>of the map changed district</div>
+        <div><b id="load">1.0×</b>busiest district vs. average</div>
+      </div>
+      <figcaption id="demo-cap">Each draw is one guess at where riders will be. Redrawing the districts every time keeps workloads even, but the boundaries keep moving. A robust plan keeps one set of districts that works across many guesses, at the cost of some uneven days. That trade-off is at the center of my transit design work.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section id="research">
+  <div class="wrap">
+    <h2>Research</h2>
+    <p class="intro">My work has one core, decision making under uncertainty, and two directions built on it: AI that helps people make decisions, and optimization that makes AI systems work better.</p>
+
+    <div class="map">
+      <div class="dir a" style="--c:var(--a)">
+        <h3>AI for decision making and optimization</h3>
+        <p>Writing an optimization model takes expert time. I build LLM agents that read a problem in plain words, write the model, and solve it, and I study when their answers can be trusted. At Apple I built and deployed a self-improving agent of this kind. My scoping review maps how these agents are built and tested today, and where the reported numbers fall short.</p>
+        <button type="button" class="show" data-go="a">Show these papers</button>
+      </div>
+      <div class="dir o" style="--c:var(--o)">
+        <h3>Optimization for AI</h3>
+        <p>Running AI is full of decisions made under uncertainty: when to trust a cheap model, what to keep in memory, how many times to reuse training data. I treat these as optimization problems. One example lets a cheap judge accept its verdict only when it is confident and send the rest to a stronger model, with fees and delay counted.</p>
+        <button type="button" class="show" data-go="o">Show these papers</button>
+      </div>
+      <div class="core">
+        <h3>Core: decision making under uncertainty</h3>
+        <p>I use stochastic programming, which optimizes the average result over possible futures, and distributionally robust optimization, which optimizes for the worst case among probability models that fit the data. Both give plans that hold up when data is limited. With Eojin Han and Peter Zhang, I apply them to on-demand transit: splitting a city into service districts, sizing each district's fleet, and timing dispatches. In Pittsburgh simulations, our designs cut riders' time by 43% and vehicle travel by 28% compared with fixed-route service.</p>
+        <button type="button" class="show" data-go="u">Show these papers</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <h2>Publications</h2>
+    <p class="intro">Papers, preprints, and reports, newest first. Filter by research direction, and open a summary for a short plain-language description.</p>
+
+    <div class="filters" role="group" aria-label="Filter publications">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="u" class="u" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Decisions under uncertainty</button>
+      <button type="button" data-filter="a" class="a" aria-pressed="false"><span class="dot" aria-hidden="true"></span>AI for decisions</button>
+      <button type="button" data-filter="o" class="o" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Optimization for AI</button>
+    </div>
+    <p class="count" id="count" aria-live="polite">Showing all 11</p>
+
+    <ol class="pubs" reversed>
+      <li class="pub" data-theme="o">
+        <div class="yr">2026</div>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2611.03590">A Scaling Theory of Multi-Epoch Pretraining: Late-Time Overfitting and Ensembling</a></h3>
+          <p class="authors">Zhen Yang*, <b>Yidi Miao</b>*, Blake Bordelon</p>
+          <p class="venue"><span class="tag">Optimization for AI</span><span>Preprint, arXiv:2611.03590. *Equal contribution.</span></p>
+          <details><summary>Summary</summary><p>Language model training is starting to run out of new data, so the same data gets reused for several passes (epochs). We build a theory of how the number of passes and the number of models averaged together (ensembling) jointly shape how well a model generalizes when the data is fixed. This helps decide how to spend a training budget.</p></details>
+          <p class="plinks"><a href="https://arxiv.org/abs/2611.03590">arXiv</a><a href="https://arxiv.org/pdf/2611.03590">PDF</a></p>
+        </div>
+      </li>
+
+      <li class="pub" data-theme="o">
+        <div class="yr">2026</div>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2609.26550">JEV-as-a-Judge: Accept When Confident, Escalate When Unsure</a></h3>
+          <p class="authors">Yubo Li, <b>Yidi Miao</b>, Ramayya Krishnan, Rema Padman</p>
+          <p class="venue"><span class="tag">Optimization for AI</span><span>Preprint, arXiv:2609.26550</span></p>
+          <details><summary>Summary</summary><p>Using an LLM to grade other models works well but is slow and costly. JEV is a judge that returns only a verdict and its probabilities. When it is confident, its verdict is accepted; when it is unsure, the case goes to a slower reasoning judge. We compare it with sixteen other judges, with blinded human adjudication and a pre-specified live test, and count fees and delay.</p></details>
+          <p class="plinks"><a href="https://arxiv.org/abs/2609.26550">arXiv</a><a href="https://arxiv.org/pdf/2609.26550">PDF</a></p>
+        </div>
+      </li>
+
+      <li class="pub" data-theme="a">
+        <div class="yr">2026</div>
+        <div>
+          <h3><a href="/or-agents-survey/">From Problem Descriptions to Decisions: A Scoping Review of LLM Agents for Optimization Modeling</a></h3>
+          <p class="authors"><b>Yidi Miao</b></p>
+          <p class="venue"><span class="tag">AI for decisions</span><span>Working draft</span></p>
+          <details><summary>Summary</summary><p>A review of LLM agents that turn a problem written in words into an optimization model and solve it. Results reported under the same benchmark name often are not comparable, repair loops mostly make models run rather than make them right, and accuracy drops sharply on large, realistic problems.</p></details>
+          <p class="plinks"><a href="/or-agents-survey/">Interactive summary</a><a href="/or-agents-survey/assets/or-agents-survey-draft.pdf">PDF</a></p>
+        </div>
+      </li>
+
+      <li class="pub" data-theme="o">
+        <div class="yr">2026</div>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2605.24785">PANDO: Efficient Multimodal AI Agents via Online Skill Distillation</a></h3>
+          <p class="authors">Yubo Li, <b>Yidi Miao</b>, Yuntian Shen, Yuxin Liu</p>
+          <p class="venue"><span class="tag">Optimization for AI</span><span>Preprint, arXiv:2605.24785</span></p>
+          <details><summary>Summary</summary><p>Web agents usually get more accurate by spending more computation. PANDO lets an agent get cheaper as it gains experience: it keeps a library of learned skills, drops skills it is no longer confident in, routes tasks, compresses images, and reuses cached prompts. Tested on VisualWebArena.</p></details>
+          <p class="plinks"><a href="https://arxiv.org/abs/2605.24785">arXiv</a><a href="https://arxiv.org/pdf/2605.24785">PDF</a></p>
+        </div>
+      </li>
+
+      <li class="pub" data-theme="o">
+        <div class="yr">2026</div>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2605.24786">CONF-KV: Confidence-Aware KV Cache Eviction with Mixed-Precision Storage for Long-Horizon LLM</a></h3>
+          <p class="authors">Yubo Li, <b>Yidi Miao</b></p>
+          <p class="venue"><span class="tag">Optimization for AI</span><span>Preprint, arXiv:2605.24786</span></p>
+          <details><summary>Summary</summary><p>In long LLM sessions, the stored memory of past tokens (the KV cache) fills up the GPU. CONF-KV uses the model's own uncertainty at each step to decide which entries to drop and how precisely to store the rest.</p></details>
+          <p class="plinks"><a href="https://arxiv.org/abs/2605.24786">arXiv</a><a href="https://arxiv.org/pdf/2605.24786">PDF</a></p>
+        </div>
+      </li>
+
+      <li class="pub" data-theme="u">
+        <div class="yr">2025</div>
+        <div>
+          <h3><a href="https://ssrn.com/abstract=5853675">Geofenced Demand-Responsive Transit: Autonomous Vehicle Fleet Sizing and District Design Under Spatial Demand Uncertainty</a></h3>
+          <p class="authors"><b>Yidi Miao</b>, Eojin Han, Peter Zhang</p>
+          <p class="venue"><span class="tag">Decisions under uncertainty</span><span>Under review at <i>Transportation Research Part B</i></span></p>
+          <details><summary>Summary</summary><p>How should a city split its service area into districts and decide how many autonomous vehicles each district needs, when it does not know exactly where riders will appear? We plan for the worst case among demand patterns close to the observed data (Wasserstein distributionally robust optimization) and test the design on a Pittsburgh case study.</p></details>
+          <p class="plinks"><a href="https://ssrn.com/abstract=5853675">SSRN</a><a href="/assets/files/ssrn-5853675.pdf">PDF</a></p>
+        </div>
+      </li>
+
+      <li class="pub" data-theme="o">
+        <div class="yr">2025</div>
+        <div>
+          <h3><a href="https://aclanthology.org/2025.findings-acl.347/">Firm or Fickle? Evaluating Large Language Models Consistency in Sequential Interactions</a></h3>
+          <p class="authors">Yubo Li, <b>Yidi Miao</b>, Xueying Ding, Ramayya Krishnan, Rema Padman</p>
+          <p class="venue"><span class="tag">Optimization for AI</span><span><i>Findings of ACL 2025</i></span></p>
+          <details><summary>Summary</summary><p>Do LLMs keep their answers when users push back over several turns? We introduce a consistency score that weights early changes more heavily, and a confidence-aware way of generating responses that keeps answers more stable across turns.</p></details>
+          <p class="plinks"><a href="https://aclanthology.org/2025.findings-acl.347/">Paper</a><a href="https://github.com/yubol-bobo/MT-Consistency">Code</a><a href="/assets/files/2025.findings-acl.347.pdf">PDF</a></p>
+        </div>
+      </li>
+
+      <li class="pub" data-theme="o">
+        <div class="yr">2025</div>
+        <div>
+          <h3><a href="https://yubol-bobo.github.io/awesome-llm-confidence/">Confidence as Control: A Survey of Confidence Utilization in Large Language Models</a></h3>
+          <p class="authors">Yubo Li, Tianyang Zhou, Xiaobin Shen, <b>Yidi Miao</b>, Rema Padman, Ramayya Krishnan</p>
+          <p class="venue"><span class="tag">Optimization for AI</span><span>Working paper</span></p>
+          <details><summary>Summary</summary><p>Most work on LLM confidence asks how to measure it. This survey asks how systems should act on it, treating confidence as a control signal across training, inference, routing, retrieval, risk management, and agents.</p></details>
+          <p class="plinks"><a href="https://yubol-bobo.github.io/awesome-llm-confidence/">Project page</a><a href="/assets/files/conf-as-control.pdf">PDF</a></p>
+        </div>
+      </li>
+
+      <li class="pub" data-theme="o">
+        <div class="yr">2025</div>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2504.04717">Beyond Single-Turn: A Survey on Multi-Turn Interactions with Large Language Models</a></h3>
+          <p class="authors">Yubo Li, Xiaobin Shen†, <b>Yidi Miao</b>†, Xueying Ding‡, Xinyu Yao‡, Ramayya Krishnan, Rema Padman</p>
+          <p class="venue"><span class="tag">Optimization for AI</span><span>Working paper. † and ‡ mark equal contribution.</span></p>
+          <details><summary>Summary</summary><p>A survey of how LLMs handle conversations that span many turns: the tasks, the benchmarks, and open problems in keeping context, reasoning, fairness, and safety.</p></details>
+          <p class="plinks"><a href="https://arxiv.org/abs/2504.04717">arXiv</a><a href="/assets/files/2504.04717v6.pdf">PDF</a></p>
+        </div>
+      </li>
+
+      <li class="pub" data-theme="t">
+        <div class="yr">2024</div>
+        <div>
+          <h3>The PennSTART Safety Standards Project: Current Safety Standards and Test Track Designs for Connected and Autonomous Vehicles</h3>
+          <p class="venue"><span>Technical report, USDOT National Transportation Library</span></p>
+        </div>
+      </li>
+
+      <li class="pub" data-theme="u">
+        <div class="yr">2022</div>
+        <div>
+          <h3>Demand Learning and Supply Optimization for Last-Mile Transportation in Disadvantaged Neighborhoods</h3>
+          <p class="venue"><span class="tag">Decisions under uncertainty</span><span>Technical report, USDOT National Transportation Library</span></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap two">
+    <div>
+      <h2>Experience and education</h2>
+      <p class="intro">Most recent first.</p>
+      <ol class="tl">
+        <li>
+          <span class="when">Summer 2026</span>
+          <h3>Apple, central operations research team</h3>
+          <ul>
+            <li>Built and deployed a self-improving LLM agent that formulates and solves optimization models.</li>
+            <li>Built a manufacturing-planning app that reduced backlog by over 25% against the existing heuristic, on real data at operational problem sizes.</li>
+          </ul>
+        </li>
+        <li>
+          <span class="when">2023 to present</span>
+          <h3>PhD, Information Systems and Management, Carnegie Mellon University</h3>
+          <p>Advised by Peter Zhang. Expected end of 2027.</p>
+        </li>
+        <li>
+          <span class="when">Summer 2023</span>
+          <h3>Cardinal Operations, optimization intern, Beijing</h3>
+          <ul>
+            <li>Cardinal develops the COPT solver. Reformulated vehicle duty scheduling as a mixed-integer coloring problem, cutting solve time by 43%.</li>
+            <li>Rewrote subway scheduling with time windows in Gurobi and COPT with 94% fewer decision variables.</li>
+          </ul>
+        </li>
+        <li>
+          <span class="when">2021 to 2023</span>
+          <h3>MS, Applied Mathematics and Operations Research, University of Michigan</h3>
+          <p>Double degree.</p>
+        </li>
+        <li>
+          <span class="when">2017 to 2021</span>
+          <h3>BE, Industrial Engineering, Xi'an Jiaotong University</h3>
+        </li>
+      </ol>
+    </div>
+    <div class="side">
+      <h3>Teaching assistant</h3>
+      <ul>
+        <li>95-760 Decision Making Under Uncertainty, CMU, with Peter Zhang and David Choi</li>
+        <li>94-867 Decision Analytics for Business and Policy, CMU, with Peter Zhang</li>
+        <li>95-865 Unstructured Data Analysis, CMU, with George Chen</li>
+        <li>IOE 510 Linear Programming I, University of Michigan, with Jon Lee</li>
+      </ul>
+      <h3>Tools</h3>
+      <p>Python, PyTorch, Hugging Face, scikit-learn, Spark, Gurobi, COPT, CPLEX, CVX, GAMS, SQL, R, Matlab, C/C++, AWS (EC2, S3, SageMaker), LaTeX.</p>
+      <h3>Talks</h3>
+      <ul>
+        <li>Distributionally robust transit service region design, TSL 2026</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <h2>News</h2>
+    <ul class="news">
+      <li><span class="when">Nov 2026</span><span>Posted <a href="https://arxiv.org/abs/2611.03590">a scaling theory of multi-epoch pretraining</a> with Zhen Yang and Blake Bordelon.</span></li>
+      <li><span class="when">Sep 2026</span><span>Posted <a href="https://arxiv.org/abs/2609.26550">JEV-as-a-Judge</a> and released <a href="/or-agents-survey/">a scoping review of LLM agents for optimization modeling</a>.</span></li>
+      <li><span class="when">Summer 2026</span><span>Interned on Apple's central operations research team, building an LLM agent for optimization modeling.</span></li>
+      <li><span class="when">2026</span><span>Presented our distributionally robust transit design work at TSL 2026.</span></li>
+      <li><span class="when">May 2026</span><span>Posted PANDO and CONF-KV, two papers on making LLM agents and inference cheaper.</span></li>
+      <li><span class="when">2025</span><span><i>Firm or Fickle?</i> accepted to Findings of ACL 2025.</span></li>
+      <li><span class="when">Aug 2023</span><span>Started my PhD at Carnegie Mellon University.</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Yidi Miao, Carnegie Mellon University, Pittsburgh</span>
+    <span>The fastest way to reach me is <a href="mailto:ydmiao@cmu.edu">email</a>.</span>
+  </div>
+</footer>
+
+<script>
+/* ---------- Publication filters ---------- */
+(function(){
+  const btns=[...document.querySelectorAll('.filters button')];
+  const pubs=[...document.querySelectorAll('.pub')];
+  const count=document.getElementById('count');
+  const names={u:'decisions under uncertainty',a:'AI for decisions',o:'optimization for AI'};
+  function apply(f){
+    btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===f)));
+    let n=0;
+    pubs.forEach(p=>{const show=f==='all'||p.dataset.theme===f;p.hidden=!show;if(show)n++;});
+    count.textContent=f==='all'?`Showing all ${pubs.length}`:`Showing ${n} of ${pubs.length}: ${names[f]}`;
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.filter)));
+  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{
+    apply(b.dataset.go);
+    document.getElementById('publications').scrollIntoView();
+  }));
+})();
+
+/* ---------- District demo ---------- */
+(function(){
+  const cv=document.getElementById('map'); if(!cv) return;
+  const ctx=cv.getContext('2d');
+  const W=560,H=400,K=6,CELL=5,GX=Math.ceil(W/CELL),GY=Math.ceil(H/CELL);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=W*dpr; cv.height=H*dpr; ctx.scale(dpr,dpr);
+  const COLORS=['#2B5C9E','#1F7A68','#8A4F7D','#B07D2B','#5E7A3A','#A04A3F'];
+
+  // Seeded random so the robust plan is stable within a visit.
+  let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+  const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+
+  const HOT=[[150,120,1.2],[330,95,.9],[430,230,1.1],[230,270,1.0],[110,310,.6],[470,340,.5]];
+  function sample(n){
+    const hs=HOT.map(([x,y,w])=>[x+gauss()*38,y+gauss()*32,w*Math.exp(gauss()*.55)]);
+    const tot=hs.reduce((s,h)=>s+h[2],0), pts=[];
+    for(let i=0;i<n;i++){
+      if(rnd()<.14){pts.push([12+rnd()*(W-24),12+rnd()*(H-24)]);continue;}
+      let r=rnd()*tot,j=0; while(r>hs[j][2]){r-=hs[j][2];j++;}
+      const x=hs[j][0]+gauss()*34,y=hs[j][1]+gauss()*28;
+      if(x>6&&x<W-6&&y>6&&y<H-6)pts.push([x,y]); else i--;
+    }
+    return pts;
+  }
+  const d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2;
+  // A plan is K centers plus K weights. Weights shift boundaries so each
+  // district carries about the same number of riders (a power diagram).
+  const nearest=(p,C)=>{let bi=0,bd=Infinity;for(let k=0;k<C.length;k++){const d=d2(p,C[k])-C[k][2];if(d<bd){bd=d;bi=k;}}return bi;};
+  function counts(pts,C){const c=new Array(K).fill(0);pts.forEach(p=>c[nearest(p,C)]++);return c;}
+  function balanced(pts,init){
+    let C=init?init.map(c=>[c[0],c[1],c[2]||0]):[pts[Math.floor(rnd()*pts.length)].concat(0)];
+    while(C.length<K){ // k-means++ seeding
+      const ds=pts.map(p=>Math.min(...C.map(c=>d2(p,c)))); const t=ds.reduce((a,b)=>a+b,0);
+      let r=rnd()*t,i=0; while(r>ds[i]){r-=ds[i];i++;} C.push([pts[i][0],pts[i][1],0]);
+    }
+    const goal=pts.length/K, eta=1600/goal;
+    for(let it=0;it<30;it++){
+      for(let j=0;j<12;j++){const c=counts(pts,C);C.forEach((ck,k)=>{ck[2]+=eta*(goal-c[k]);});}
+      const s=C.map(()=>[0,0,0]);
+      pts.forEach(p=>{const k=nearest(p,C);s[k][0]+=p[0];s[k][1]+=p[1];s[k][2]++;});
+      C=C.map((c,k)=>s[k][2]?[s[k][0]/s[k][2],s[k][1]/s[k][2],c[2]]:c);
+    }
+    for(let j=0;j<40;j++){const c=counts(pts,C);C.forEach((ck,k)=>{ck[2]+=eta*(goal-c[k]);});}
+    return C;
+  }
+  // Keep colors stable: match new centers to old ones greedily.
+  function align(oldC,newC){
+    const out=new Array(K),used=new Set(),pairs=[];
+    oldC.forEach((o,i)=>newC.forEach((n,j)=>pairs.push([d2(o,n),i,j])));
+    pairs.sort((a,b)=>a[0]-b[0]); const done=new Set();
+    for(const [,i,j] of pairs){if(done.has(i)||used.has(j))continue;out[i]=newC[j];done.add(i);used.add(j);}
+    return out;
+  }
+  function grid(C){const g=new Uint8Array(GX*GY);for(let y=0;y<GY;y++)for(let x=0;x<GX;x++)g[y*GX+x]=nearest([x*CELL+CELL/2,y*CELL+CELL/2],C);return g;}
+  function loadRatio(pts,C){return Math.max(...counts(pts,C))/(pts.length/K);}
+
+  // Robust plan: one partition fitted to many pooled samples.
+  let pool=[]; for(let s=0;s<30;s++) pool=pool.concat(sample(160));
+  const ROBUST=balanced(pool);
+
+  let mode='fit', pts=sample(260), C=align(ROBUST,balanced(pts,ROBUST)), lastGrid=grid(C), anim=null;
+
+  function draw(Cs,g){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#FBFCFC'; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='rgba(23,35,43,.05)'; ctx.lineWidth=1;
+    for(let x=40;x<W;x+=40){ctx.beginPath();ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,H);ctx.stroke();}
+    for(let y=40;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y+.5);ctx.lineTo(W,y+.5);ctx.stroke();}
+    ctx.globalAlpha=.13;
+    for(let i=0;i<g.length;i++){ctx.fillStyle=COLORS[g[i]];ctx.fillRect((i%GX)*CELL,Math.floor(i/GX)*CELL,CELL,CELL);}
+    ctx.globalAlpha=1; ctx.strokeStyle='rgba(23,35,43,.55)'; ctx.lineWidth=1.4; ctx.beginPath();
+    for(let y=0;y<GY;y++)for(let x=0;x<GX;x++){const k=g[y*GX+x];
+      if(x<GX-1&&g[y*GX+x+1]!==k){ctx.moveTo((x+1)*CELL,y*CELL);ctx.lineTo((x+1)*CELL,(y+1)*CELL);}
+      if(y<GY-1&&g[(y+1)*GX+x]!==k){ctx.moveTo(x*CELL,(y+1)*CELL);ctx.lineTo((x+1)*CELL,(y+1)*CELL);}}
+    ctx.stroke();
+    pts.forEach(p=>{ctx.fillStyle=COLORS[nearest(p,Cs)];ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(p[0],p[1],2.1,0,6.283);ctx.fill();});
+    ctx.globalAlpha=1;
+    Cs.forEach((c,k)=>{ctx.fillStyle='#fff';ctx.strokeStyle=COLORS[k];ctx.lineWidth=2.5;ctx.beginPath();ctx.rect(c[0]-6,c[1]-6,12,12);ctx.fill();ctx.stroke();});
+  }
+  function readout(g){
+    let moved=0; for(let i=0;i<g.length;i++) if(g[i]!==lastGrid[i]) moved++;
+    document.getElementById('moved').textContent=Math.round(100*moved/g.length)+'%';
+    document.getElementById('load').textContent=loadRatio(pts,target).toFixed(1)+'×';
+  }
+  let target=C;
+  function go(newC){
+    target=align(C,newC); const from=C.map(c=>c.slice()); const finalGrid=grid(target);
+    readout(finalGrid); lastGrid=finalGrid;
+    if(reduce){C=target;draw(C,finalGrid);return;}
+    const t0=performance.now(); cancelAnimationFrame(anim);
+    const step=t=>{const u=Math.min(1,(t-t0)/650),e=1-Math.pow(1-u,3);
+      C=from.map((f,k)=>[f[0]+(target[k][0]-f[0])*e,f[1]+(target[k][1]-f[1])*e,f[2]+(target[k][2]-f[2])*e]);
+      draw(C,u<1?grid(C):finalGrid); if(u<1)anim=requestAnimationFrame(step); else C=target;};
+    anim=requestAnimationFrame(step);
+  }
+  function plan(){return mode==='robust'?ROBUST:balanced(pts,C);}
+  document.getElementById('resample').addEventListener('click',()=>{pts=sample(260);go(plan());});
+  document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+    if(b.dataset.mode===mode) return; mode=b.dataset.mode;
+    document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    go(plan());
+  }));
+  draw(C,lastGrid); readout(lastGrid);
+})();
+</script>
+</body>
+</html>

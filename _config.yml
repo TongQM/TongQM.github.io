@@ -13,7 +13,7 @@ title                  : "Yidi Miao"
 title_separator        : "·"
 subtitle               : "PhD candidate, Carnegie Mellon University"
 name                   : "Yidi Miao"
-description            : "Yidi Miao — PhD candidate at CMU Heinz. Robust optimization for last-mile transportation, and reliability of large language models."
+description            : "Yidi Miao, PhD candidate at CMU Heinz. Smart decision making under uncertainty with AI: AI for decision making and optimization, and optimization for AI."
 url                    : "https://tongqm.github.io"        # leave as-is for the free GitHub URL
 baseurl                : ""                                # empty for username.github.io repos
 repository             : "TongQM/TongQM.github.io"
@@ -25,7 +25,7 @@ masthead_title         : # set to override `title` in masthead
 author:
   name             : "Yidi Miao"
   # avatar         : "/assets/images/avatar.jpg"   # uncomment after you drop a square photo at this path
-  bio              : "PhD candidate at CMU Heinz. Optimization under uncertainty for transportation systems and large language models."
+  bio              : "PhD candidate at CMU Heinz. Decision making under uncertainty with AI: AI for optimization, and optimization for AI."
   location         : "Pittsburgh, PA"
   email            : "ydmiao@cmu.edu"
   # Note: the theme auto-renders an Email link from `author.email` above,
